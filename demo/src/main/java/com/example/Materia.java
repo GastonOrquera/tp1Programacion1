@@ -4,7 +4,7 @@ public class Materia {
     private String nombre;
     private String codigo;
     private double calificacion;
-    private Profesor profesor;
+    private Profesor profesor; // Nuevo atributo
 
     public Materia(String nombre, String codigo, double calificacion) {
         this.nombre = nombre;
@@ -12,18 +12,19 @@ public class Materia {
         this.calificacion = calificacion;
     }
 
+    public Materia(String nombre, String codigo, double calificacion, Profesor profesor) {
+        this.nombre = nombre;
+        this.codigo = codigo;
+        this.calificacion = calificacion;
+        this.profesor = profesor;
+    }
+
     public String getNombre() {
         return nombre;
-    }
-    public void setNombre(String nombre){
-        this.nombre = nombre;
     }
 
     public String getCodigo() {
         return codigo;
-    }
-    public void setCodigo(String codigo){
-        this.codigo = codigo;
     }
 
     public double getCalificacion() {
@@ -33,21 +34,20 @@ public class Materia {
     public void setCalificacion(double calificacion) {
         this.calificacion = calificacion;
     }
+
     public Profesor getProfesor() {
         return profesor;
     }
-    public void setProfesor(Profesor profesor){
+
+    public void setProfesor(Profesor profesor) {
         this.profesor = profesor;
     }
-    @Override 
-    public String toString(){
-        return "Profesor: " + nombre;
+
+    @Override
+    public String toString() {
+        return "Materia: " + nombre +
+                ", Código: " + codigo +
+                ", Calificación: " + calificacion +
+                (profesor != null ? ", Profesor: " + profesor.getNombre() + " " + profesor.getApellido() : "");
     }
-    
-
-
-    }
-
-
-
-
+}

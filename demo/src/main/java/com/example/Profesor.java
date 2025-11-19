@@ -1,80 +1,69 @@
 package com.example;
+
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
-
-
 
 public class Profesor extends Persona implements MiembroUniversidad {
-    private List<Materia> materias = new ArrayList<Materia>();
-    private String documento;
-    String especialidad;
-    int añosExperiencia;
-    int materiasAsignadas;
-    public Profesor(String nombre, String especialidad, int añosExperiencia, int materiasAsignadas){
-        super(nombre);
+
+    private String especialidad;
+    private int añosExperiencia;
+    private List<Materia> materiasAsignadas;
+
+    public Profesor(String nombre, String apellido, int edad, String documento,
+            String especialidad, int añosExperiencia) {
+        super(nombre, apellido, edad, documento);
         this.especialidad = especialidad;
         this.añosExperiencia = añosExperiencia;
-        this.materiasAsignadas = materiasAsignadas;
+        this.materiasAsignadas = new ArrayList<>();
     }
 
-     public String getNombre(){
-        return nombre;
-    }
-    public void setNombre(String nombre){
-        this.nombre = nombre;
-    }
-    public String getEspecialidad(){
+    // Getters y Setters
+    public String getEspecialidad() {
         return especialidad;
     }
-    public void setEspecialidad(String especialidad){
+
+    public void setEspecialidad(String especialidad) {
         this.especialidad = especialidad;
     }
-    public  int getAñosExperiencia(){
+
+    public int getAñosExperiencia() {
         return añosExperiencia;
     }
-    public void setAñosexperiencia(int añosExperiencia){
+
+    public void setAñosExperiencia(int añosExperiencia) {
         this.añosExperiencia = añosExperiencia;
     }
-    public int getMateriasAsignadas(){
+
+    public List<Materia> getMateriasAsignadas() {
         return materiasAsignadas;
     }
 
-    public void setMateriasAsignadas(int materiasAsignadas){
+    public void setMateriasAsignadas(List<Materia> materiasAsignadas) {
         this.materiasAsignadas = materiasAsignadas;
     }
 
-    public void asignarMateria(Materia materia){
-        materias.add(materia);
+    // Método para asignar una materia
+    public void asignarMateria(Materia materia) {
+        materiasAsignadas.add(materia);
+        System.out.println("Materia asignada: " + materia.getNombre());
     }
 
-      public List<Materia> getMaterias() {
-        return materias;
-    }
     @Override
-    public boolean equals(Object obj){
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
-        Profesor profesor = (Profesor) obj;
-        return Objects.equals(documento, profesor.documento);
+    public String toString() {
+        return super.toString() +
+                ", Especialidad: " + especialidad +
+                ", Años de experiencia: " + añosExperiencia +
+                ", Materias asignadas: " + materiasAsignadas.size();
     }
-    
-    
-    @Override 
-    public int hashCode(){
-        return Objects.hash(documento);
-    }
-    @Override
-    public String toString(){
-        return "Profesor: " + nombre + " | Documento: " + documento;
-    }
+
     @Override
     public String obtenerRol() {
-        return "profesor";
-    }
-    public String obtenerInformacionCompleta() {
-        return "especialidad: " + this.especialidad + "añosExperiencia: " + this.añosExperiencia + "materiasAsignadas: " + this.materiasAsignadas;
+        return "Profesor";
     }
 
-    
+    @Override
+    public String obtenerInformacionCompleta() {
+        return toString();
+    }
+
 }
